@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Perpustakaan Baby Pink</title>
+    
+    <!-- GLORIA MARCELEDINIA JENNI NGADHA - 230030389 -->
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffd1dc, #ffe4e9);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .login-box {
+            background: white;
+            width: 400px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+            text-align: center;
+        }
+        
+        h1 {
+            color: #ff85a3;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7a6a6a;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .role-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .role-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ffd1dc;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .role-btn.active {
+            background: #ffb6c1;
+            border-color: #ff85a3;
+            color: white;
+        }
+        
+        .role-btn.admin.active {
+            background: #ff85a3;
+        }
+        
+        .role-btn.visitor.active {
+            background: #3b82f6;
+            border-color: #2563eb;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #4a4a4a;
+            font-weight: 500;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffd1dc;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #ff85a3;
+        }
+        
+        .login-info {
+            background: #fff5f7;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 14px;
+            border: 2px dashed #ffb6c1;
+        }
+        
+        .login-info p {
+            margin: 5px 0;
+            color: #7a6a6a;
+        }
+        
+        .login-info strong {
+            color: #ff85a3;
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: #ff85a3;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        button[type="submit"]:hover {
+            background: #ff6b91;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 133, 163, 0.4);
+        }
+        
+        .error-message {
+            color: #ef4444;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>🌸 Perpustakaan Baby Pink 🌸</h1>
+        <div class="subtitle">Gloria Marceledinia Jenni Ngadha - 230030389</div>
+        
+        <div class="role-selector">
+            <button class="role-btn admin active" onclick="setRole('admin')">👑 Admin</button>
+            <button class="role-btn visitor" onclick="setRole('pengunjung')">👤 Pengunjung</button>
+        </div>
+        
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" value="admin" readonly style="background: #f5f5f5;">
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" value="admin123" readonly style="background: #f5f5f5;">
+            </div>
+            
+            <div class="login-info" id="demoInfo">
+                <p>🔐 Demo Akun Admin:</p>
+                <p>👤 Username: <strong>admin</strong></p>
+                <p>🔑 Password: <strong>admin123</strong></p>
+            </div>
+            
+            <button type="submit">🔑 Login sebagai Admin</button>
+            <div class="error-message" id="errorMessage"></div>
+        </form>
+    </div>
+    
+    <script>
+        let currentRole = 'admin';
+        
+        function setRole(role) {
+            currentRole = role;
+            
+            // Update button style
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            if (role === 'admin') {
+                document.querySelector('.role-btn.admin').classList.add('active');
+                document.getElementById('username').value = 'admin';
+                document.getElementById('password').value = 'admin123';
+                document.querySelector('button[type="submit"]').innerHTML = '🔑 Login sebagai Admin';
+                document.getElementById('demoInfo').innerHTML = `
+                    <p>🔐 Demo Akun Admin:</p>
+                    <p>👤 Username: <strong>admin</strong></p>
+                    <p>🔑 Password: <strong>admin123</strong></p>
+                `;
+            } else {
+                document.querySelector('.role-btn.visitor').classList.add('active');
+                document.getElementById('username').value = 'user';
+                document.getElementById('password').value = 'user123';
+                document.querySelector('button[type="submit"]').innerHTML = '🔑 Login sebagai Pengunjung';
+                document.getElementById('demoInfo').innerHTML = `
+                    <p>🔐 Demo Akun Pengunjung:</p>
+                    <p>👤 Username: <strong>user</strong></p>
+                    <p>🔑 Password: <strong>user123</strong></p>
+                `;
+            }
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('errorMessage');
+            
+            if (currentRole === 'admin' && username === 'admin' && password === 'admin123') {
+                const userData = {
+                    name: 'Admin Perpustakaan',
+                    role: 'admin'
+                };
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+                window.location.href = 'index.html';
+            } 
+            else if (currentRole === 'pengunjung' && username === 'user' && password === 'user123') {
+                const userData = {
+                    name: 'Pengunjung',
+                    role: 'pengunjung'
+                };
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+                window.location.href = 'index.html';
+            } 
+            else {
+                errorDiv.style.display = 'block';
+                errorDiv.textContent = 'Username atau password salah!';
+            }
+        }
+        
+        // Cek apakah sudah login
+        window.onload = function() {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                if (confirm('Anda sudah login. Ingin langsung ke perpustakaan?')) {
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
